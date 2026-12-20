@@ -246,29 +246,30 @@
     </footer>
 
     <script>
-        // 方案 B：代購利潤設定（全幣別統一套用，想調整改這裡就好）
+        // 方案 B：代購利潤設定（不虧本安全線）
         const PROFIT_CONFIG = {
-            fixedFee: 15,      // 每筆固定加多少台幣（保底利潤）
-            percentFee: 1.5    // 另外再加幾 %（例如 1.5 = 加 1.5%）
+            fixedFee: 10,      // 每筆固定加 10 元台幣（小單保底）
+            percentFee: 2.0    // 再加 2.0%（涵蓋匯率波動緩衝＋利潤）
         };
 
-        // 純刷卡成本設定（已把原本偏高的緩衝降下來，只留 1.5% 海外手續費 + 國際組織微幅匯差）
+        // 純刷卡成本設定（1.5% 海外手續費 + 0.5% 匯差緩衝 = 2.0%）
+        // 備用匯率設定在略高於市價的安全水位，避免 API 失效時倒貼
         const settings = {
             KRW: {
-                rate: 0.0257,           // 備用保底匯率
-                cardBufferPercent: 2.5  // 1.5% 手續費 + 1.0% 韓元匯差緩衝
+                rate: 0.0252,
+                cardBufferPercent: 2.0
             },
             CNY: {
-                rate: 5.06,
-                cardBufferPercent: 2.0  // 1.5% 手續費 + 0.5% 匯差緩衝
+                rate: 4.95,
+                cardBufferPercent: 2.0
             },
             JPY: {
-                rate: 0.213,
-                cardBufferPercent: 2.0  // 1.5% 手續費 + 0.5% 匯差緩衝
+                rate: 0.218,
+                cardBufferPercent: 2.0
             },
             USD: {
                 rate: 33.5,
-                cardBufferPercent: 2.0  // 1.5% 手續費 + 0.5% 匯差緩衝
+                cardBufferPercent: 2.0
             }
         };
 
@@ -284,7 +285,6 @@
                         if (data.rates[code]) {
                             const liveRate = 1 / data.rates[code];
                             const s = settings[code];
-                            // 只套用純刷卡成本，算出真實刷卡台幣成本匯率
                             s.rate = liveRate * (1 + s.cardBufferPercent / 100);
                         }
                     });
@@ -311,9 +311,7 @@
             }
 
             const s = settings[currency];
-            // 1. 先算出純刷卡成本（台幣）
             const cardCostTWD = amount * s.rate;
-            // 2. 再加上方案 B 利潤（固定底價 + 微幅百分比）
             const profitTWD = PROFIT_CONFIG.fixedFee + (cardCostTWD * (PROFIT_CONFIG.percentFee / 100));
             const totalTWD = cardCostTWD + profitTWD;
             const roundedTWD = Math.ceil(totalTWD);
