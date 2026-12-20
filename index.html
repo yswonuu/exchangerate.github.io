@@ -69,6 +69,12 @@
             color: #c46ffd;
             text-align: center;
         }
+        #rate-status {
+            margin-top: 12px;
+            font-size: 0.85em;
+            color: #999;
+            text-align: center;
+        }
         @media (max-width: 800px) {
             .container {
                 padding: 20px;
@@ -115,6 +121,7 @@
         <h2>StarShine🫧代購金額換算</h2>
         <label for="currency">選擇幣別：</label>
         <select id="currency">
+            <option value="USD">美金 (USD)</option>
             <option value="CNY">人民幣 (CNY)</option>
             <option value="KRW">韓幣 (KRW)</option>
             <option value="JPY">日幣 (JPY)</option>
@@ -127,27 +134,68 @@
         <p style="font-size: 16px; color: #fd8787; text-align: center; margin-top: 8px;">
             *小數點請無條件進位*
         </p>
-<div id="result"></div>
-
+        <div id="result"></div>
+        <div id="rate-status">正在取得最新匯率...</div>
     </div>
     <footer>
         <p><a href="https://lin.ee/UpTj5vf" target="_blank" class="link">@ys_wonuu</a></p>
     </footer>
     <script>
+        // 匯率加成與保底設定
+        // 公式：最終匯率 = (實時市場中間價 × (1 + cardBufferPercent/100)) + markupFixed
+        // 預設 cardBufferPercent 設 2.8%，涵蓋：1.5% 海外刷卡手續費 + 約 1.3% 刷卡匯差與波動緩衝
         const settings = {
+            USD: {
+                rate: 33.5,             // 備用保底匯率（API 失敗時才用）
+                cardBufferPercent: 2.8, // 刷卡匯差 + 手續費 + 波動緩衝 (%)
+                markupFixed: 0,         // 額外固定加點（例如想再多加 0.2 元就填 0.2）
+                feeFixed: 0             // 總金額額外固定加多少台幣
+            },
             CNY: {
-                rate: 5.06,         // 1 CNY = ? TWD
+                rate: 5.06,
+                cardBufferPercent: 2.8,
+                markupFixed: 0,
                 feeFixed: 0
             },
             KRW: {
-                rate: 0.0257,       // 1 KRW = ? TWD
+                rate: 0.0257,
+                cardBufferPercent: 3.5, // 韓元波動與刷卡匯差通常比美日大，預設拉高一點到 3.5%
+                markupFixed: 0,
                 feeFixed: 1
             },
             JPY: {
-                rate: 0.213,        // 1 JPY = ? TWD
+                rate: 0.213,
+                cardBufferPercent: 2.8,
+                markupFixed: 0,
                 feeFixed: 3
             }
         };
+
+        // 打開網頁自動抓取最新匯率
+        async function fetchLatestRates() {
+            const statusBox = document.getElementById('rate-status');
+            try {
+                const res = await fetch('https://open.er-api.com/v6/latest/TWD');
+                const data = await res.json();
+
+                if (data && data.rates) {
+                    ['USD', 'CNY', 'KRW', 'JPY'].forEach(code => {
+                        if (data.rates[code]) {
+                            // 1 外幣 = ? 台幣（國際市場中間價）
+                            const liveRate = 1 / data.rates[code];
+                            const s = settings[code];
+                            // 加上刷卡匯差、1.5%手續費緩衝與固定加點
+                            s.rate = (liveRate * (1 + s.cardBufferPercent / 100)) + s.markupFixed;
+                        }
+                    });
+                    const today = new Date().toLocaleDateString('zh-TW');
+                    statusBox.textContent = `匯率已更新 (${today})`;
+                }
+            } catch (error) {
+                console.error('抓取匯率失敗，改用預設匯率:', error);
+                statusBox.textContent = '目前使用備用匯率';
+            }
+        }
 
         function convert() {
             const currency = document.getElementById('currency').value;
@@ -160,10 +208,8 @@
                 return;
             }
 
-            const rate = settings[currency].rate;
             const currencySetting = settings[currency];
-
-            const baseTWD = amount * rate;
+            const baseTWD = amount * currencySetting.rate;
 
             let fee = 0;
             if ('feePercent' in currencySetting) {
@@ -172,11 +218,14 @@
                 fee = currencySetting.feeFixed;
             }
 
-            const totalTWD = baseTWD + fee; // 計算總台幣金額
+            const totalTWD = baseTWD + fee;
 
             resultBox.textContent = `需支付台幣：${totalTWD.toFixed(2)} 元`;
             resultBox.style.color = '#c46ffd';
         }
+
+        // 頁面載入後立刻執行
+        fetchLatestRates();
     </script>
 </body>
 </html>
