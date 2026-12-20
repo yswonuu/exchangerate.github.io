@@ -6,7 +6,7 @@
     <title>StarShine🫧代購金額換算</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
@@ -21,19 +21,20 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            /* 與 Linktree 一致的柔霧薰衣草紫 */
+            background: linear-gradient(160deg, #cb9de2 0%, #c18ed7 50%, #b47dcd 100%);
             color: #333;
         }
         .container {
             width: 100%;
             max-width: 420px;
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             padding: 32px 28px;
             border-radius: 24px;
-            box-shadow: 0 12px 32px rgba(108, 99, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 12px 32px rgba(95, 45, 130, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.8);
         }
         .brand {
             text-align: center;
@@ -42,9 +43,7 @@
         .brand h2 {
             font-size: 1.6em;
             font-weight: 700;
-            background: linear-gradient(90deg, #9b51e0, #4a90e2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #8f4fb0;
             letter-spacing: 0.5px;
         }
         .brand p {
@@ -68,16 +67,16 @@
             font-size: 1.05em;
             font-family: inherit;
             border-radius: 14px;
-            border: 1.5px solid #e6e6f2;
-            background-color: #fafaff;
+            border: 1.5px solid #eadcf2;
+            background-color: #fcf9fe;
             color: #333;
             transition: all 0.2s ease;
             outline: none;
         }
         select:focus, input:focus {
-            border-color: #a17fe0;
+            border-color: #b47dcd;
             background-color: #fff;
-            box-shadow: 0 0 0 4px rgba(161, 127, 224, 0.15);
+            box-shadow: 0 0 0 4px rgba(180, 125, 205, 0.2);
         }
         button {
             width: 100%;
@@ -87,16 +86,16 @@
             font-weight: 700;
             font-family: inherit;
             color: white;
-            background: linear-gradient(135deg, #a17fe0 0%, #569ae3 100%);
+            background: linear-gradient(135deg, #c18ed7 0%, #9b59b6 100%);
             border: none;
             border-radius: 14px;
             cursor: pointer;
-            box-shadow: 0 6px 16px rgba(108, 99, 255, 0.25);
+            box-shadow: 0 6px 16px rgba(155, 89, 182, 0.3);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.35);
+            box-shadow: 0 8px 20px rgba(155, 89, 182, 0.4);
         }
         button:active {
             transform: translateY(0);
@@ -111,8 +110,8 @@
             margin-top: 20px;
             padding: 16px;
             border-radius: 16px;
-            background: linear-gradient(135deg, rgba(196, 111, 253, 0.1) 0%, rgba(86, 154, 227, 0.1) 100%);
-            border: 1px solid rgba(161, 127, 224, 0.2);
+            background: rgba(193, 142, 215, 0.14);
+            border: 1px solid rgba(180, 125, 205, 0.3);
             text-align: center;
             display: none;
         }
@@ -128,7 +127,7 @@
         .result-main {
             font-size: 1.6em;
             font-weight: 700;
-            color: #8e44ad;
+            color: #8f4fb0;
         }
         .result-sub {
             font-size: 0.82em;
@@ -147,7 +146,7 @@
             margin: 18px auto 0;
             padding: 6px 12px;
             border-radius: 20px;
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.75);
             font-size: 0.78em;
             color: #777;
         }
@@ -164,16 +163,18 @@
             text-align: center;
         }
         footer {
-            margin-top: 20px;
+            margin-top: 22px;
             text-align: center;
-            font-size: 0.95em;
-            font-weight: 700;
+            /* 改用圓潤可愛的 Fredoka 字體 */
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.08em;
+            font-weight: 500;
+            letter-spacing: 0.8px;
         }
         footer a {
             color: rgba(255, 255, 255, 0.95);
             text-decoration: none;
-            text-shadow: 0 2px 6px rgba(108, 99, 255, 0.35);
-            letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(95, 45, 130, 0.3);
         }
         footer a:hover {
             text-decoration: underline;
@@ -234,28 +235,29 @@
     <script>
         // 匯率加成與保底設定
         // 公式：最終匯率 = (實時市場中間價 × (1 + cardBufferPercent/100)) + markupFixed
+        // cardBufferPercent 設 3.5%，涵蓋：1.5% 海外刷卡手續費 + 2% 國際組織匯差與波動緩衝
         const settings = {
             KRW: {
                 rate: 0.0257,           // 備用保底匯率
-                cardBufferPercent: 3.8, // 韓元波動較大，同步 +0.3% 緩衝
+                cardBufferPercent: 4.2, // 韓元波動較大，同步 +0.7% 緩衝
                 markupFixed: 0,
                 feeFixed: 1
             },
             CNY: {
                 rate: 5.06,
-                cardBufferPercent: 3.1, // 1.5% 手續費 + 1.6% 緩衝
+                cardBufferPercent: 3.5, // 1.5% 手續費 + 2% 緩衝
                 markupFixed: 0,
                 feeFixed: 0
             },
             JPY: {
                 rate: 0.213,
-                cardBufferPercent: 3.1, // 1.5% 手續費 + 1.6% 緩衝
+                cardBufferPercent: 3.5, // 1.5% 手續費 + 2% 緩衝
                 markupFixed: 0,
                 feeFixed: 3
             },
             USD: {
                 rate: 33.5,
-                cardBufferPercent: 3.1, // 1.5% 手續費 + 1.6% 緩衝
+                cardBufferPercent: 3.5, // 1.5% 手續費 + 2% 緩衝
                 markupFixed: 0,
                 feeFixed: 0
             }
