@@ -4,152 +4,242 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StarShine🫧代購金額換算</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        html, body {
-            height: 100%;
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
         body {
-            font-family: 'Comic Sans MS', cursive;
-            background-color: #f5f5f5;
-            margin: 0;
-            height: 100vh;
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            color: #333;
         }
         .container {
             width: 100%;
-            max-width: 500px;
-            background-color: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 32px 28px;
+            border-radius: 24px;
+            box-shadow: 0 12px 32px rgba(108, 99, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.7);
         }
-        h2 {
-            font-size: 1.8em;
-            color: #333;
+        .brand {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 26px;
+        }
+        .brand h2 {
+            font-size: 1.6em;
+            font-weight: 700;
+            background: linear-gradient(90deg, #9b51e0, #4a90e2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+        .brand p {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 6px;
+        }
+        .form-group {
+            margin-bottom: 18px;
         }
         label {
-            font-size: 1.1em;
-            color: #333;
+            font-size: 0.95em;
+            font-weight: 500;
+            color: #555;
             margin-bottom: 8px;
             display: block;
         }
-        select, input, button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 10px;
-            font-size: 1.1em;
-            border-radius: 10px;
-            border: 1px solid #ddd;
-            box-sizing: border-box;
-            background-color: #f9f9f9;
-        }
         select, input {
-            margin-bottom: 20px;
+            width: 100%;
+            padding: 13px 16px;
+            font-size: 1.05em;
+            font-family: inherit;
+            border-radius: 14px;
+            border: 1.5px solid #e6e6f2;
+            background-color: #fafaff;
+            color: #333;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+        select:focus, input:focus {
+            border-color: #a17fe0;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(161, 127, 224, 0.15);
         }
         button {
-            background-color: #569ae3;
+            width: 100%;
+            padding: 14px;
+            margin-top: 6px;
+            font-size: 1.08em;
+            font-weight: 700;
+            font-family: inherit;
             color: white;
-            cursor: pointer;
+            background: linear-gradient(135deg, #a17fe0 0%, #569ae3 100%);
             border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(108, 99, 255, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         button:hover {
-            background-color: #157be9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.35);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .tip {
+            font-size: 0.85em;
+            color: #e57373;
+            text-align: center;
+            margin-top: 12px;
         }
         #result {
-            margin-top: 30px;
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #c46ffd;
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(196, 111, 253, 0.1) 0%, rgba(86, 154, 227, 0.1) 100%);
+            border: 1px solid rgba(161, 127, 224, 0.2);
             text-align: center;
+            display: none;
         }
-        #rate-status {
-            margin-top: 12px;
-            font-size: 0.85em;
-            color: #999;
+        #result.show {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+        .result-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        .result-main {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #8e44ad;
+        }
+        .result-sub {
+            font-size: 0.82em;
+            color: #888;
+            margin-top: 4px;
+        }
+        .result-error {
+            color: #e74c3c;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 18px auto 0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 0.78em;
+            color: #777;
+        }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #f39c12;
+        }
+        .status-dot.ok {
+            background-color: #2ecc71;
+        }
+        .status-wrap {
             text-align: center;
-        }
-        @media (max-width: 800px) {
-            .container {
-                padding: 20px;
-            }
-            h2 {
-                font-size: 1.6em;
-            }
-            label, input, button {
-                font-size: 1em;
-            }
-            #result {
-                font-size: 1.3em;
-            }
         }
         footer {
-            font-family: 'Comic Sans MS', cursive;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
+            margin-top: 20px;
             text-align: center;
-            z-index: 1000;
-            font-size: 17px;
-            background-color: transparent;
-            padding: 10px 0;
-
-            background: linear-gradient(to right, #c46ffd, #6c63ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            font-size: 0.95em;
+            font-weight: 700;
         }
-
         footer a {
-            color: inherit; 
+            color: rgba(255, 255, 255, 0.95);
             text-decoration: none;
+            text-shadow: 0 2px 6px rgba(108, 99, 255, 0.35);
+            letter-spacing: 0.5px;
         }
-
         footer a:hover {
             text-decoration: underline;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 26px 20px;
+            }
+            .brand h2 {
+                font-size: 1.45em;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h2>StarShine🫧代購金額換算</h2>
-        <label for="currency">選擇幣別：</label>
-        <select id="currency">
-            <option value="KRW">韓幣 (KRW)</option>
-            <option value="CNY">人民幣 (CNY)</option>
-            <option value="JPY">日幣 (JPY)</option>
-            <option value="USD">美金 (USD)</option>
-        </select>
-        <br>
-        <label for="amount">請輸入金額：</label>
-        <input type="number" id="amount" placeholder="例如 1000">
+        <div class="brand">
+            <h2>StarShine🫧代購金額換算</h2>
+            <p>輸入外幣金額，自動試算台幣報價</p>
+        </div>
 
-        <button onclick="convert()">換算</button>
-        <p style="font-size: 16px; color: #fd8787; text-align: center; margin-top: 8px;">
-            *小數點請無條件進位*
-        </p>
+        <div class="form-group">
+            <label for="currency">選擇幣別</label>
+            <select id="currency">
+                <option value="KRW">🇰🇷 韓幣 (KRW)</option>
+                <option value="CNY">🇨🇳 人民幣 (CNY)</option>
+                <option value="JPY">🇯🇵 日幣 (JPY)</option>
+                <option value="USD">🇺🇸 美金 (USD)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="amount">外幣金額</label>
+            <input type="number" id="amount" placeholder="例如 1000" inputmode="decimal">
+        </div>
+
+        <button onclick="convert()">立即換算</button>
+        <p class="tip">* 小數點一律無條件進位 *</p>
+
         <div id="result"></div>
-        <div id="rate-status">正在取得最新匯率...</div>
+
+        <div class="status-wrap">
+            <div class="status-badge">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="rate-status">正在取得最新匯率...</span>
+            </div>
+        </div>
     </div>
+
     <footer>
-        <p><a href="https://lin.ee/UpTj5vf" target="_blank" class="link">@ys_wonuu</a></p>
+        <a href="https://lin.ee/UpTj5vf" target="_blank">@ys_wonuu</a>
     </footer>
+
     <script>
         // 匯率加成與保底設定
         // 公式：最終匯率 = (實時市場中間價 × (1 + cardBufferPercent/100)) + markupFixed
-        // cardBufferPercent 設 3.1%，涵蓋：1.5% 海外刷卡手續費 + 1.6% 國際組織匯差與波動緩衝
         const settings = {
             KRW: {
-                rate: 0.0257,           // 備用保底匯率（API 失敗時才用）
+                rate: 0.0257,           // 備用保底匯率
                 cardBufferPercent: 3.8, // 韓元波動較大，同步 +0.3% 緩衝
-                markupFixed: 0,         // 額外固定加點
-                feeFixed: 1             // 總金額額外固定加多少台幣
+                markupFixed: 0,
+                feeFixed: 1
             },
             CNY: {
                 rate: 5.06,
@@ -171,9 +261,9 @@
             }
         };
 
-        // 打開網頁自動抓取最新匯率
         async function fetchLatestRates() {
             const statusBox = document.getElementById('rate-status');
+            const dot = document.getElementById('status-dot');
             try {
                 const res = await fetch('https://open.er-api.com/v6/latest/TWD');
                 const data = await res.json();
@@ -188,6 +278,7 @@
                     });
                     const today = new Date().toLocaleDateString('zh-TW');
                     statusBox.textContent = `匯率已更新 (${today})`;
+                    dot.classList.add('ok');
                 }
             } catch (error) {
                 console.error('抓取匯率失敗，改用預設匯率:', error);
@@ -200,27 +291,30 @@
             const amount = parseFloat(document.getElementById('amount').value);
             const resultBox = document.getElementById('result');
 
+            resultBox.classList.add('show');
+
             if (isNaN(amount) || amount <= 0) {
-                resultBox.textContent = '請輸入有效的金額';
-                resultBox.style.color = 'red';
+                resultBox.innerHTML = `<div class="result-error">請輸入有效的金額</div>`;
                 return;
             }
 
-            const currencySetting = settings[currency];
-            const baseTWD = amount * currencySetting.rate;
-
-            let fee = 0;
-            if ('feePercent' in currencySetting) {
-                fee = baseTWD * (currencySetting.feePercent / 100);
-            } else if ('feeFixed' in currencySetting) {
-                fee = currencySetting.feeFixed;
-            }
-
+            const s = settings[currency];
+            const baseTWD = amount * s.rate;
+            const fee = 'feePercent' in s ? baseTWD * (s.feePercent / 100) : (s.feeFixed || 0);
             const totalTWD = baseTWD + fee;
+            const roundedTWD = Math.ceil(totalTWD);
 
-            resultBox.textContent = `需支付台幣：${totalTWD.toFixed(2)} 元`;
-            resultBox.style.color = '#c46ffd';
+            resultBox.innerHTML = `
+                <div class="result-label">需支付台幣</div>
+                <div class="result-main">NT$ ${roundedTWD.toLocaleString()}</div>
+                <div class="result-sub">（進位前：${totalTWD.toFixed(2)} 元）</div>
+            `;
         }
+
+        // 支援按 Enter 鍵直接換算
+        document.getElementById('amount').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') convert();
+        });
 
         fetchLatestRates();
     </script>
