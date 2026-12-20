@@ -2,7 +2,8 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#cb9de2">
     <title>StarShine🫧代購金額換算</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,17 +14,22 @@
             margin: 0;
             padding: 0;
         }
+        html, body {
+            min-height: 100dvh;
+            /* 與 Linktree 一致的柔霧薰衣草紫，滿版延伸到頂部與底部 */
+            background: linear-gradient(160deg, #cb9de2 0%, #c18ed7 50%, #b47dcd 100%);
+            background-attachment: fixed;
+        }
         body {
             font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 20px;
-            /* 與 Linktree 一致的柔霧薰衣草紫 */
-            background: linear-gradient(160deg, #cb9de2 0%, #c18ed7 50%, #b47dcd 100%);
+            /* 避開頂部動態島與底部網址列 */
+            padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
             color: #333;
+            margin: 0;
         }
         .container {
             width: 100%;
@@ -165,7 +171,6 @@
         footer {
             margin-top: 22px;
             text-align: center;
-            /* 改用圓潤可愛的 Fredoka 字體 */
             font-family: 'Fredoka', sans-serif;
             font-size: 1.08em;
             font-weight: 500;
