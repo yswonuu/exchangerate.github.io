@@ -121,10 +121,10 @@
         <h2>StarShine🫧代購金額換算</h2>
         <label for="currency">選擇幣別：</label>
         <select id="currency">
-            <option value="USD">美金 (USD)</option>
-            <option value="CNY">人民幣 (CNY)</option>
             <option value="KRW">韓幣 (KRW)</option>
+            <option value="CNY">人民幣 (CNY)</option>
             <option value="JPY">日幣 (JPY)</option>
+            <option value="USD">美金 (USD)</option>
         </select>
         <br>
         <label for="amount">請輸入金額：</label>
@@ -145,11 +145,11 @@
         // 公式：最終匯率 = (實時市場中間價 × (1 + cardBufferPercent/100)) + markupFixed
         // cardBufferPercent 設 3.1%，涵蓋：1.5% 海外刷卡手續費 + 1.6% 國際組織匯差與波動緩衝
         const settings = {
-            USD: {
-                rate: 33.5,             // 備用保底匯率（API 失敗時才用）
-                cardBufferPercent: 3.1, // 1.5% 手續費 + 1.6% 緩衝
+            KRW: {
+                rate: 0.0257,           // 備用保底匯率（API 失敗時才用）
+                cardBufferPercent: 3.8, // 韓元波動較大，同步 +0.3% 緩衝
                 markupFixed: 0,         // 額外固定加點
-                feeFixed: 0             // 總金額額外固定加多少台幣
+                feeFixed: 1             // 總金額額外固定加多少台幣
             },
             CNY: {
                 rate: 5.06,
@@ -157,17 +157,17 @@
                 markupFixed: 0,
                 feeFixed: 0
             },
-            KRW: {
-                rate: 0.0257,
-                cardBufferPercent: 3.8, // 韓元波動較大，同步 +0.3% 緩衝
-                markupFixed: 0,
-                feeFixed: 1
-            },
             JPY: {
                 rate: 0.213,
                 cardBufferPercent: 3.1, // 1.5% 手續費 + 1.6% 緩衝
                 markupFixed: 0,
                 feeFixed: 3
+            },
+            USD: {
+                rate: 33.5,
+                cardBufferPercent: 3.1, // 1.5% 手續費 + 1.6% 緩衝
+                markupFixed: 0,
+                feeFixed: 0
             }
         };
 
@@ -179,7 +179,7 @@
                 const data = await res.json();
 
                 if (data && data.rates) {
-                    ['USD', 'CNY', 'KRW', 'JPY'].forEach(code => {
+                    ['KRW', 'CNY', 'JPY', 'USD'].forEach(code => {
                         if (data.rates[code]) {
                             const liveRate = 1 / data.rates[code];
                             const s = settings[code];
