@@ -248,7 +248,7 @@
     <script>
         // 方案 B：代購利潤設定（不虧本安全線）
         const PROFIT_CONFIG = {
-            fixedFee: 5,      // 每筆固定加 5 元台幣（小單保底）
+            fixedFee: 10,      // 每筆固定加 5 元台幣（小單保底）
             percentFee: 1.8   // 再加 1.8%（涵蓋匯率波動緩衝＋利潤）
         };
 
@@ -256,15 +256,15 @@
         // 備用匯率設定在略高於市價的安全水位，避免 API 失效時倒貼
         const settings = {
             KRW: {
-                rate: 0.0252,
+                rate: 0.0255,
                 cardBufferPercent: 1.8
             },
             CNY: {
-                rate: 4.95,
+                rate: 4.98,
                 cardBufferPercent: 1.8
             },
             JPY: {
-                rate: 0.218,
+                rate: 0.22,
                 cardBufferPercent: 1.8
             },
             USD: {
