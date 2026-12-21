@@ -252,24 +252,24 @@
             percentFee: 1.8   // 再加 1.8%（涵蓋匯率波動緩衝＋利潤）
         };
 
-        // 純刷卡成本設定（1.3% 海外手續費 + 0.3% 匯差緩衝 = 1.6%）
+        // 純刷卡成本設定（1.3% 海外手續費 + 0.5% 匯差緩衝 = 1.8%）
         // 備用匯率設定在略高於市價的安全水位，避免 API 失效時倒貼
         const settings = {
             KRW: {
                 rate: 0.0252,
-                cardBufferPercent: 1.6
+                cardBufferPercent: 1.8
             },
             CNY: {
                 rate: 4.95,
-                cardBufferPercent: 1.6
+                cardBufferPercent: 1.8
             },
             JPY: {
                 rate: 0.218,
-                cardBufferPercent: 1.6
+                cardBufferPercent: 1.8
             },
             USD: {
                 rate: 33.5,
-                cardBufferPercent: 1.6
+                cardBufferPercent: 1.8
             }
         };
 
